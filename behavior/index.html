@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Shapes Life Expectancy? | Life Expectancy</title>
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon.png">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="shell">
+<header>
+<a class="home-logo" href="../index.html" aria-label="Back to assignments">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 48 104 152" role="img" aria-labelledby="logo-title">
+<title id="logo-title">Houlin Ye — Web Design Projects</title>
+<path d="M 53.968799 50.017619 C 51.77694 50.007903 50.000049 51.776919 50.000049 53.968799 L 50.000049 136.03149 A 10.961885 10.961885 0 0 0 52.540979 143.04863 L 97.459167 196.95129 A 3.3072916 3.3072916 0 0 0 102.54051 196.95129 L 147.45922 143.04863 A 10.961885 10.961885 0 0 0 150.00015 136.03149 L 150.00015 53.968799 C 150.00015 51.776919 148.22893 50.0854 146.04277 50.113737 C 138.52346 50.211202 116.77516 50.296015 53.968799 50.017619 z M 54.92998 77.426799 L 65.075614 77.426799 L 65.075614 98.792419 L 84.955021 98.792419 L 84.955021 77.426799 L 95.100138 77.426799 L 95.100138 131.71031 L 84.955021 131.71031 L 84.955021 107.97532 L 65.075614 107.97532 L 65.075614 131.71031 L 54.92998 131.71031 L 54.92998 77.426799 z M 100.37889 77.426799 L 112.27222 77.426799 L 124.09682 98.903524 L 135.68164 77.426799 L 147.36982 77.426799 L 128.89549 108.93805 L 128.89549 131.71031 L 118.78448 131.71031 L 118.78448 108.86416 L 100.37889 77.426799 z "/>
+</svg>
+</a>
+<a class="brand" href="index.html">LIFE EXPECTANCY <span>/ A CROSS-COUNTRY STUDY</span>
+</a>
+<nav aria-label="Main navigation">
+<a href="index.html" aria-current="page">Overview</a>
+<a href="patterns.html" >Patterns</a>
+<a href="findings.html" >Findings</a>
+</nav>
+</header>
+<main id="content" class="grid overview">
+<div class="hero">
+<p class="eyebrow">RESEARCH NOTES · 2019</p>
+<h1>What Shapes Life Expectancy?</h1>
+<p class="subtitle">Income, Education, and Urbanization Across Countries in 2019</p>
+<a class="interactive-link" href="patterns.html#gdp-interactions">Explore Interactive Charts →</a>
+</div>
+<div class="intro full">
+<p>Why do people in some countries live longer than those in others? Life expectancy offers one way to explore differences in population health. This project examines how it is associated with income, government healthcare spending, tertiary education enrollment, and urbanization.</p>
+<p>Using World Bank data from 2019, I compare patterns across countries and develop regression models to examine these relationships. The goal is to understand which indicators help explain differences in life expectancy within the study sample.</p>
+</div>
+<section class="">
+<h2>The Research Question</h2>
+<p>How are economic development, healthcare spending, education, and urbanization associated with life expectancy across countries?</p>
+<p>These indicators represent different aspects of national development. GDP per capita measures economic output per person. Government healthcare expenditure per capita captures public spending on health.</p>
+<p>Tertiary enrollment measures participation in higher education, while urban population share describes how much of a country’s population lives in urban areas.</p>
+<p>Studying these indicators together provides a broader perspective than examining income alone.</p>
+</section>
+<section>
+<h2>A First Look at the Data</h2>
+<p>The relationship between income and life expectancy provides a starting point. In this analysis, countries with higher GDP per capita generally have higher life expectancy. However, the pattern is curved rather than perfectly linear: differences in income are associated with larger differences in life expectancy at the lower end of the income distribution.</p>
+<p>This pattern motivates a closer examination of income alongside education and urbanization.</p>
+<figure>
+<img decoding="async" src="images/gdp-life-1x.png" srcset="images/gdp-life-1x.png 400w, images/gdp-life-2x.png 800w, images/gdp-life-3x.png 1200w" sizes="(min-width: 1287px) 530.53px, (min-width: 64rem) calc(43.57895vw - 30.31579px), (min-width: 48rem) calc(46vw - 16px), 92vw" width="400" height="290" alt="GDP per capita and life expectancy in the 2019 study sample. Each point represents one observation.">
+<figcaption>
+<strong>Figure 1.</strong> GDP per capita and life expectancy in the 2019 study sample. Each point represents one observation.</figcaption>
+</figure>
+</section>
+<aside>
+<section class="">
+<h2>About the Study</h2>
+<p>The study combines five World Bank indicators: life expectancy at birth in years; GDP per capita in current US dollars; domestic general government health expenditure per capita in current US dollars; gross tertiary enrollment percentage; and urban population as a percentage of the total population.</p>
+<p>I used SQL to combine the datasets through country identifiers, converted missing entries into null values, and retained observations with complete information across all five indicators.</p>
+</section>
+<section class="">
+<h2>Why 2019?</h2>
+<p>I selected 2019 as a common reference year because it precedes the COVID-19 pandemic. Using the same year makes comparisons more consistent and avoids mixing observations from different periods. This remains a snapshot of one year. It does not show how countries’ life expectancy or development indicators changed over time.</p>
+</section>
+</aside>
+<p class="full source">Data Source: <a href="https://data.worldbank.org/">World Bank</a>
+</p>
+</main>
+<footer>
+<span>Houlin Ye · World Bank data, 2019</span>
+<div>
+<a href="patterns.html">Explore the patterns →</a>
+</div>
+</footer>
+</div>
+</body>
+</html>
